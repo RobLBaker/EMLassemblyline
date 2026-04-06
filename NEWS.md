@@ -1,3 +1,52 @@
+EMLassemblyline 3.6.0 (2025-09-03)
+==================================
+
+### NEW FEATURES
+
+* Allow `template_geographic_coverage()` to take a vector of tables rather than just one (#122)
+
+
+EMLassemblyline 3.5.8 (2025-03-06)
+==================================
+
+### BUG FIXES
+
+  * Fix issue with GBIF incorrectly flagged as unsupported taxonomic 
+  authority (#144).
+
+EMLassemblyline 3.5.7 (2025-02-13)
+==================================
+
+### BUG FIXES
+
+  * Update to latest version of `taxonomyCleanr` to address backward 
+  compatibility issues introduced in `taxize` version `0.10.0`.
+
+EMLassemblyline 3.5.6 (2025-01-16)
+==================================
+
+### BUG FIXES
+
+  * Fix typo in validate_templates error message about mising [sic] attributes. 
+  Update associated unit tests.
+  * Remove URL validation for provenance metadata to prevent the removal of 
+  valid sources that may not be accessible via HTTP GET requests.
+
+### DOCUMENTATION
+
+  * pkgdown is now run on pushes to main and development branches and published 
+  to the gh-pages branch.
+
+
+### TESTS
+
+  * Test-coverage is now run on all pull requests to main and development 
+  branches. Test coverage is hosted on Codecov.
+  * R-CMD-check is now run on pull requests to main and development branches. 
+  Note, this replaces use of Travis CI.
+  * Test suite runs faster now that unnecessary HTTP requests have been 
+  removed.
+
 EMLassemblyline 3.5.5 (2022-10-31)
 ==================================
 

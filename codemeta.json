@@ -8,13 +8,13 @@
   "codeRepository": "https://github.com/EDIorg/EMLassemblyline",
   "issueTracker": "https://github.com/EDIorg/EMLassemblyline/issues",
   "license": "https://spdx.org/licenses/MIT",
-  "version": "3.5.5",
+  "version": "3.6.0",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.2.1 (2022-06-23)",
+  "runtimePlatform": "R version 4.4.2 (2024-10-31)",
   "author": [
     {
       "@type": "Person",
@@ -31,6 +31,12 @@
       "familyName": "ARNAUD",
       "email": "earnaud@outlook.com",
       "@id": "https://orcid.org/0000-0003-3416-7653"
+    },
+    {
+      "@type": "Person",
+      "givenName": "Sarah",
+      "familyName": "Wright",
+      "@id": "https://orcid.org/0009-0004-5060-2189"
     },
     {
       "@type": "Person",
@@ -205,7 +211,7 @@
       "@type": "SoftwareApplication",
       "identifier": "taxonomyCleanr",
       "name": "taxonomyCleanr",
-      "version": ">= 1.6.2",
+      "version": ">= 1.6.7",
       "sameAs": "https://github.com/EDIorg/taxonomyCleanr"
     },
     "14": {
@@ -251,5 +257,5 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "1604.377KB"
+  "fileSize": "1615.923KB"
 }
