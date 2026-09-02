@@ -2566,26 +2566,30 @@ validate_table_attribute_date_format_presence <- function(file.name, x) {
 #' 
 validate_table_attribute_missing_value_code_quantity <- function(
   file.name, x) {
-  multiple_missing_value_codes <- stringr::str_detect(
-    x$template[[file.name]]$content$missingValueCode,
-    ",|;|:|\\|")
-  if (any(multiple_missing_value_codes)) {
-    paste0(
-      "Multiple missing value codes. Only one is allowed. It appears there ",
-      "may be more than one missing value code specified for these ",
-      "attributes: ",
-      paste(
-        x$template[[file.name]]$content$attributeName[multiple_missing_value_codes],
-        collapse = ", "))
+  codes <- x$template[[file.name]]$content$missingValueCode
+  defs  <- x$template[[file.name]]$content$missingValueCodeExplanation
+  # Flag likely accidental multi-codes using unsupported delimiters
+  bad_delim <- stringr::str_detect(codes, ",|;|:")
+  # Flag mismatched counts when using the supported "|" delimiter
+  n_codes <- lengths(stringr::str_split(codes, "\\|"))
+  n_defs  <- lengths(stringr::str_split(defs, "\\|"))
+  mismatch <- (codes != "") & (n_codes != n_defs)
+  issues <- c()
+  if (any(bad_delim)) {
+    issues <- c(issues, paste0(
+      "Unsupported missing value code delimiter. Use '|' to separate ",
+      "multiple codes. Affected attributes: ",
+      paste(x$template[[file.name]]$content$attributeName[bad_delim], collapse = ", ")))
   }
+  if (any(mismatch)) {
+    issues <- c(issues, paste0(
+      "Mismatched missing value codes and explanations. Each code needs ",
+      "exactly one corresponding explanation, in order, separated by '|'. ",
+      "Affected attributes: ",
+      paste(x$template[[file.name]]$content$attributeName[mismatch], collapse = ", ")))
+  }
+  issues
 }
-
-
-
-
-
-
-
 
 #' Check missing value code for white space
 #'
