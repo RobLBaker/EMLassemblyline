@@ -1319,8 +1319,11 @@ make_eml <- function(
         # FIXME: EML v2.0.0 handles absense of missingValue codes differently
         # than EML v 1.0.3. This fixes the issue here, though it may be better
         # to implement the fix in EML v2.0.0.
+        
+        # this adds support for multiple missing value codes, separated by |
         for (j in seq_along(data_table$attributeList$attribute)){
-          if (data_table$attributeList$attribute[[j]]$missingValueCode$code == ''){
+          mvc <- data_table$attributeList$attribute[[j]]$missingValueCode
+          if (!is.null(mvc) && is.null(names(mvc)) == FALSE && identical(mvc$code, '')) {
             data_table$attributeList$attribute[[j]]$missingValueCode$code <- NA_character_
             data_table$attributeList$attribute[[j]]$missingValueCode$codeExplanation <- NA_character_
           }
