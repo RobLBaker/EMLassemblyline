@@ -2699,8 +2699,9 @@ validate_table_attribute_false_numeric <- function(
     function(attribute) {
       row_number <- which(
         x$template[[template.name]]$content$attributeName %in% attribute)
-      missing_value_code <- 
-        x$template[[template.name]]$content$missingValueCode[row_number]
+      missing_value_code <- stringr::str_split(
+        x$template[[template.name]]$content$missingValueCode[row_number], 
+        "\\|")[[1]]
       column_data <- x$data.table[[data.name]]$content[[attribute]]
       column_data[column_data %in% missing_value_code] <- NA
       na_before_coercion <- sum(is.na(column_data))
