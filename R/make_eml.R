@@ -1238,6 +1238,25 @@ make_eml <- function(
               col_classes = attributes$columnClasses))
         }
         
+        # Expand multiple missing value codes -------------------------------
+        # EML::set_attributes() only supports one missingValueCode per 
+        # attribute. Attributes with '|'-delimited codes in tbl_attr are 
+        # expanded here into multiple <missingValueCode> nodes.
+        
+        for (i in seq_along(attributeList$attribute)) {
+          mvc  <- tbl_attr$missingValueCode[i]
+          mvce <- tbl_attr$missingValueCodeExplanation[i]
+          if (stringr::str_detect(mvc, "\\|")) {
+            codes <- trimws(stringr::str_split(mvc, "\\|")[[1]])
+            defs  <- trimws(stringr::str_split(mvce, "\\|")[[1]])
+            attributeList$attribute[[i]]$missingValueCode <- lapply(
+              seq_along(codes),
+              function(j) {
+                list(code = codes[j], codeExplanation = defs[j])
+              })
+          }
+        }
+        
         # Set physical
         # FIXME: Auto-detect numHeaderLines
         physical <- suppressMessages(
