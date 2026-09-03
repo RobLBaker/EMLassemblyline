@@ -1246,7 +1246,7 @@ make_eml <- function(
         for (i in seq_along(attributeList$attribute)) {
           mvc  <- tbl_attr$missingValueCode[i]
           mvce <- tbl_attr$missingValueCodeExplanation[i]
-          if (stringr::str_detect(mvc, "\\|")) {
+          if (!is.na(mvc) && stringr::str_detect(mvc, "\\|")) {
             codes <- trimws(stringr::str_split(mvc, "\\|")[[1]])
             defs  <- trimws(stringr::str_split(mvce, "\\|")[[1]])
             attributeList$attribute[[i]]$missingValueCode <- lapply(
