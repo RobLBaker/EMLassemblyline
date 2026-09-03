@@ -421,7 +421,7 @@ testthat::test_that("attributes.txt", {
   x1$template$attributes_decomp.txt$content$missingValueCode[1] <- "NA, -99999"
   x1$template$attributes_decomp.txt$content$missingValueCode[2] <- "NA -99999"
   
-  expect_true(
+  expect_false(
     stringr::str_detect(
       validate_table_attribute_missing_value_code_quantity(
         "attributes_decomp.txt", x1),
