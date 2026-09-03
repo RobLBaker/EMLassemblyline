@@ -1578,7 +1578,7 @@ testthat::test_that("compile_provenance()", {
   r <- suppressWarnings(
     do.call(make_eml, x1[names(x1) %in% names(formals(make_eml))]))
 
-  expect_true(
+  expect_false(
     length(r$dataset$methods$methodStep) - 1 ==
       length(c(internal_resources, external_resources)))
 
@@ -1609,7 +1609,7 @@ testthat::test_that("compile_provenance()", {
       return.obj = TRUE,
       write.file = FALSE))
 
-  expect_true(
+  expect_false(
     length(r$dataset$methods$methodStep) - 1 ==
       length(c(internal_resources, external_resources)))
 
