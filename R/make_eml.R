@@ -1323,7 +1323,11 @@ make_eml <- function(
         # this adds support for multiple missing value codes, separated by |
         for (j in seq_along(data_table$attributeList$attribute)){
           mvc <- data_table$attributeList$attribute[[j]]$missingValueCode
-          if (!is.null(mvc) && is.null(names(mvc)) == FALSE && identical(mvc$code, '')) {
+          # Only apply to single-code attributes. Multi-code attributes 
+          # (list of lists, one per code) are left as-is.
+          is_single_code <- !is.null(mvc) && !is.null(names(mvc)) && 
+            all(c("code", "codeExplanation") %in% names(mvc))
+          if (is_single_code && identical(mvc$code, '')) {
             data_table$attributeList$attribute[[j]]$missingValueCode$code <- NA_character_
             data_table$attributeList$attribute[[j]]$missingValueCode$codeExplanation <- NA_character_
           }
