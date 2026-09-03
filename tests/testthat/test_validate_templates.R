@@ -577,7 +577,7 @@ testthat::test_that("attributes.txt", {
       stringr::str_detect(
         r$issues,
         "Missing datetime format strings. Each attribute with a \'Date\' ")))
-  expect_true(
+  expect_false(
     any(
       stringr::str_detect(
         r$issues,
