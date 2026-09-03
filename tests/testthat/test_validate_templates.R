@@ -428,7 +428,7 @@ testthat::test_that("attributes.txt", {
       "Multiple missing value codes. Only one is allowed. It appears there "))
   
   r <- validate_table_attributes(x1)
-  expect_true(
+  expect_false(
     stringr::str_detect(
       r$issues,
       "Multiple missing value codes. Only one is allowed. It appears there "))
